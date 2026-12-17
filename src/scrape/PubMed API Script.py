@@ -46,7 +46,10 @@ def get_crossref_pages(doi):
                 # Single page or unexpected format
                 return 1
         return None
-except requests.exceptions.RequestException:
+    except requests.exceptions.RequestException:
+        return None
+
+
 def get_paper_ids_for_year(year, query='chemistry', retmax=1000):
     """
     Fetch a list of PubMed IDs (PMIDs) for a given year and query.

@@ -1,30 +1,22 @@
 # Environment
 .env
+.venv/
 venv/
 env/
 
 # Python
 __pycache__/
 *.py[cod]
-*$py.class
-*.so
 
-# Jupyter Notebooks
-.ipynb_checkpoints
+# Jupyter
+.ipynb_checkpoints/
 
-# Data
-# We might want to track sample data, but typically ignore raw/processed sets.
-data/raw/*
-data/processed/*
-data/external/*
-!data/raw/.gitkeep
-!data/processed/.gitkeep
-!data/external/.gitkeep
+# Scratch output from the scrapers when run outside data/
+updated_articles.csv
+ijms_*_2017_2025.csv
 
-# Editor
+# Editors and OS
 .vscode/
 .idea/
-
-# OS
 .DS_Store
 Thumbs.db

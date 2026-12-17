@@ -2,7 +2,7 @@ import pandas as pd
 import matplotlib.pyplot as plt
 
 # Load the data
-data = pd.read_csv('C:/Users/griff/OneDrive/Desktop/Research/Data Collection/Datasets/primary_df.csv')
+data = pd.read_csv('primary_df.csv')
 
 # Exclude rows where Number of Pages is 0
 data = data[data['Number of Pages'] != 0]

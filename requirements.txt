@@ -1,8 +1,17 @@
+# Core analysis, API collection and plots
 pandas
-scikit-learn
 numpy
+scikit-learn
+matplotlib
 requests
+python-dotenv
+gender-guesser
+
+# Web scraping (src/scrape/Main Scraping File.py, IJMS Page Scraping.py); needs Chrome installed
 beautifulsoup4
 selenium
-gender-guesser
-python-dotenv
+seleniumbase
+PyPDF2
+
+# Optional: src/features/Ethinicity Identification.py also needs `ethnicolr`. Recent releases
+# pull in PyTorch and need Python 3.13+, so install it separately: pip install ethnicolr
