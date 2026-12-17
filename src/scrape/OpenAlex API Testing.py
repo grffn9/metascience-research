@@ -1,13 +1,17 @@
+import os
 import requests
 import pandas as pd
 from datetime import datetime
 import time
+from dotenv import load_dotenv
+
+load_dotenv()
 
 # Constants and Configurations
-SCIMAGO_CSV = 'C:/Users/griff/OneDrive/Desktop/Research/Data Collection/SCIMAG/scimagojr_df.csv'
+SCIMAGO_CSV = 'scimagojr_df.csv'
 ROWS = 10  # Desired number of valid articles per journal per year
 MAX_PAGE_LIMIT = 500  # Maximum number of pages to fetch per journal per year to avoid infinite loops
-MAILTO_CONTACT = "griffin.munhall@gmail.com"
+MAILTO_CONTACT = os.getenv("OPENALEX_MAILTO", "")  # contact email for the OpenAlex polite pool
 
 # List of Journal Sources (Only one active for testing; others are commented out)
 JOURNAL_SOURCES = [
@@ -415,7 +419,7 @@ def get_documents():
         journals_df.sort_values(by='SJR', ascending=False, inplace=True)
 
     # Define output path
-    output_path = 'C:/Users/griff/OneDrive/Desktop/Research/Data Collection/Testing/'
+    output_path = ''  # current working directory
 
     # Save DataFrames to CSV
     primary_df.to_csv(f'{output_path}primary_df.csv', index=False, encoding='utf-8')
